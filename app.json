@@ -3,6 +3,7 @@
     "name": "PartyFy",
     "slug": "PartyFy",
     "version": "1.0.0",
+    "sourceRoot": "./src",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "partyfy",
