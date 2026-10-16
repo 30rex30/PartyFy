@@ -1,6 +1,6 @@
 import React from "react";
-import { PerfilScreen } from '../../screens/Perfil/perfilScreen'
+import { ProfileScreen } from '../../screens/Profile/profileScreen'
 
 export default function TabPerfil() {
-    return <PerfilScreen />;
+    return <ProfileScreen />;
 }
