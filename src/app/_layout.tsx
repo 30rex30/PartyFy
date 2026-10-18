@@ -8,12 +8,14 @@ export default function RootLayout() {
             {/* horas em branco */}
             <StatusBar style="light" />
             
+            
             <Stack 
                 screenOptions={{ 
                     headerShown: false,
                     animation: 'none',
                     gestureEnabled: false    
                 }}>
+
                
                 <Stack.Screen name="(auth)" />
                 
