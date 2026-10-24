@@ -18,7 +18,7 @@ export function ProfileScreen() {
             
             {/* 1️⃣ Banner de Alta Qualidade com Filtro e Controlos */}
             <ImageBackground 
-                source={imgBanner} // Link premium de um concerto/festa
+                source={imgBanner} 
                 style={profileStyles.banner} 
                 resizeMode="cover"
             >

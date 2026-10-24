@@ -26,6 +26,7 @@ export function useLogin() {
         if (error) throw error
 
         if (data?.user){
+            console.log("Login com sucesso")
             router.replace('/(tabs)/home')
         }
     } catch (error: any){
