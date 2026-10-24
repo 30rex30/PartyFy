@@ -42,12 +42,7 @@ export function SettingsScreen() {
   }
 
   return (
-    // 1️⃣ IMAGEBACKGROUND ENVOLVE TODO O ECRÃ NATIVENENTE
-    <ImageBackground
-      source={fotoFundoMenu}
-      style={settingsStyles.backgroundGlobal}
-      resizeMode="cover"
-    >
+    <View style={settingsStyles.backgroundGlobal}>
       <View style={settingsStyles.container}>
         {/* Cabeçalho */}
         <View style={settingsStyles.header}>
@@ -210,6 +205,6 @@ export function SettingsScreen() {
           </TouchableOpacity>
         </ScrollView>
       </View>
-    </ImageBackground>
+    </View>
   );
 }

@@ -10,13 +10,13 @@ const imgPrefil = require("@/assets/img/Perfil.png")
 
 
 export function ProfileScreen() {
-    // Puxa o teu utilizador em tempo real a partir da base de dados do Supabase
+  
     const { username, loading } = useProfile();
 
     return (
         <ScrollView style={profileStyles.container} showsVerticalScrollIndicator={false}>
             
-            {/* 1️⃣ Banner de Alta Qualidade com Filtro e Controlos */}
+          
             <ImageBackground 
                 source={imgBanner} 
                 style={profileStyles.banner} 
@@ -24,27 +24,27 @@ export function ProfileScreen() {
             >
                 <View style={profileStyles.bannerOverlay}>
                     <TouchableOpacity style={profileStyles.botaoHeader} onPress={() => router.back()}>
-                        <Ionicons name="chevron-back" size={24} color="#ffffff" />
+                        <Ionicons name="chevron-back" size={24} color="#fff" />
                     </TouchableOpacity>
                     
                     <TouchableOpacity style={profileStyles.botaoHeader} onPress={() => router.push('/settings')}>
-                        <Ionicons name="settings-outline" size={22} color="#ffffff" />
+                        <Ionicons name="menu" size={22} color="#fff" />
                     </TouchableOpacity>
                 </View>
             </ImageBackground>
 
-            {/* 2️⃣ Informações de Perfil Centradas e Alinhadas à Elite */}
+           
             <View style={profileStyles.conteudoContainer}>
                 
-                {/* Foto Circular Premium */}
+             
                 <View style={profileStyles.avatarContainer}>
                     <Image 
-                        source={imgPrefil} // Avatar sofisticado de teste
+                        source={imgPrefil}
                         style={profileStyles.avatar} 
                     />
                 </View>
 
-                {/* Validação de Carregamento da Base de Dados */}
+               
                 {loading ? (
                     <ActivityIndicator color="#9d4edd" size="small" style={{ marginBottom: 20 }} />
                 ) : (
@@ -54,19 +54,19 @@ export function ProfileScreen() {
                     </>
                 )}
 
-                {/* 3️⃣ Cartão de Estatísticas em Duas Colunas Impecável */}
+               
                 <View style={profileStyles.statsContainer}>
                     
-                    {/* Coluna 1: Eventos */}
+                
                     <View style={profileStyles.statBox}>
                         <Text style={profileStyles.statNumero}>12</Text>
                         <Text style={profileStyles.statLabel}>Eventos criados</Text>
                     </View>
 
-                    {/* Divisória Vertical Delicada */}
+                 
                     <View style={profileStyles.linhaDivisoriaVertical} />
 
-                    {/* Coluna 2: Amizades */}
+                  
                     <View style={profileStyles.statBox}>
                         <Text style={profileStyles.statNumero}>8</Text>
                         <Text style={profileStyles.statLabel}>Amizades</Text>
