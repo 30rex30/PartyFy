@@ -28,7 +28,7 @@ export function SendEmailScreen() {
       <TouchableOpacity
         style={[styles.button, loading && styles.buttonDisabled]}
         onPress={handleSendCode}
-        disabled={loading}
+        disabled={loading} 
       >
         {loading ? (
           <ActivityIndicator color="#FFF" />

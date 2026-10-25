@@ -7,8 +7,8 @@ export function useSendEmail() {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-
-  const handleSendCode = async () => {
+ 
+  async function handleSendCode() {
     if (!email.trim()) {
       Alert.alert('Erro', 'Por favor, insere o teu e-mail.');
       return;

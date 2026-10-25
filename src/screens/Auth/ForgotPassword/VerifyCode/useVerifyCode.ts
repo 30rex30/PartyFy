@@ -1,18 +1,16 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
-import { supabase } from '../../../../services/supabase'; // Ajusta o caminho se necessário
+import { supabase } from '../../../../services/supabase'; 
 
 export function useVerifyCode() {
   const router = useRouter();
-  // Obtém o e-mail passado por argumento do ecrã anterior (SendEmailScreen)
-  const { email } = useLocalSearchParams<{ email: string }>(); // useLocalSearchParams 
+  const { email } = useLocalSearchParams<{ email: string }>(); 
 
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleVerifyCode = async () => {
-    // Validação de 8 dígitos para corresponder ao código do Supabase
+  async function handleVerifyCode() {
     if (!code.trim() || code.trim().length !== 8) {
       Alert.alert('Erro', 'Por favor, insere o código completo de 8 dígitos.');
       return;

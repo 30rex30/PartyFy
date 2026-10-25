@@ -1,15 +1,18 @@
 import { StyleSheet } from 'react-native';
 
 export const homeStyles = StyleSheet.create({
-    container: {
+        scrollContainer: {
+        flexGrow: 1,
+        paddingBottom: 100, // Dá espaço suficiente em baixo para a barra flutuante não tapar o conteúdo
+        },
+        container: {
         flex: 1,
-        backgroundColor: '#100D1C', 
         justifyContent: 'center',
         alignItems: 'center',
-    },
-    texto: {
+        },
+        texto: {
         color: '#ffffff',
-        fontSize: 20,
+        fontSize: 18,
         fontWeight: '700',
-    },
+        },
 });
