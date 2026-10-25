@@ -127,5 +127,10 @@ export const loginStyles = StyleSheet.create({
         color: '#8a4fff', 
         fontSize: 13,
         fontWeight: '900'
+    },
+    textForgot: {
+        color: '#8a4fff', 
+        fontSize: 13,
+        fontWeight: '900'
     }
 });

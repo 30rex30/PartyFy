@@ -1,13 +1,13 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import {
-    ActivityIndicator,
-    ImageBackground,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  ImageBackground,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { loginStyles } from "./loginStyles";
 import { useLogin } from "./useLogin";
@@ -136,6 +136,15 @@ export function LoginScreen() {
               onPress={() => router.push("/signup")}
             >
               <Text style={loginStyles.textoLink}> Registar</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={loginStyles.containerAlternativo}>
+            <TouchableOpacity
+              activeOpacity={0.7}
+              onPress={() => router.push("/(auth)/sendEmail")}
+            >
+              <Text style={loginStyles.textForgot}>Recuperar Palavra-Passe</Text>
             </TouchableOpacity>
           </View>
         </View>
