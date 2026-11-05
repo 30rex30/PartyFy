@@ -6,7 +6,7 @@ const supabaseUrl = "https://wrjmydqamjgjqmxtpjhx.supabase.co";
 const supabaseAnonKey = "sb_publishable_ekU2sV1mGm-672UMN6QGvA_5IGPjmMn";
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn(
+  console.log(
     "⚠️ ALERTA BACKEND: As variáveis EXPO_PUBLIC_SUPABASE_URL ou EXPO_PUBLIC_SUPABASE_ANON_KEY não foram encontradas no teu ficheiro .env!",
   );
 }

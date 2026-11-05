@@ -5,18 +5,17 @@ import { router } from 'expo-router';
 import { profileStyles } from './profileStyles';
 import { useProfile } from './useProfile';
 
-const imgBanner = require("@/assets/img/BannerPartyFY.png")
-const imgPrefil = require("@/assets/img/Perfil.png")
-
+const imgBanner = require("@/assets/img/BannerPartyFY.png");
+const imgPrefil = require("@/assets/img/Perfil.png");
 
 export function ProfileScreen() {
-  
-    const { username, loading } = useProfile();
+    // 🟢 Extraímos o totalAmizades atualizado em tempo real do teu hook
+    const { username, totalAmizades, loading } = useProfile();
 
     return (
         <ScrollView style={profileStyles.container} showsVerticalScrollIndicator={false}>
             
-          
+            {/* Banner de Cabeçalho */}
             <ImageBackground 
                 source={imgBanner} 
                 style={profileStyles.banner} 
@@ -33,10 +32,10 @@ export function ProfileScreen() {
                 </View>
             </ImageBackground>
 
-           
+            {/* Conteúdo Principal do Perfil */}
             <View style={profileStyles.conteudoContainer}>
                 
-             
+                {/* Avatar */}
                 <View style={profileStyles.avatarContainer}>
                     <Image 
                         source={imgPrefil}
@@ -44,7 +43,7 @@ export function ProfileScreen() {
                     />
                 </View>
 
-               
+                {/* Loading ou Textos de Identificação */}
                 {loading ? (
                     <ActivityIndicator color="#9d4edd" size="small" style={{ marginBottom: 20 }} />
                 ) : (
@@ -54,21 +53,21 @@ export function ProfileScreen() {
                     </>
                 )}
 
-               
+                {/* Bloco Estatístico */}
                 <View style={profileStyles.statsContainer}>
                     
-                
+                    {/* Eventos (Ainda estático) */}
                     <View style={profileStyles.statBox}>
                         <Text style={profileStyles.statNumero}>12</Text>
                         <Text style={profileStyles.statLabel}>Eventos criados</Text>
                     </View>
 
-                 
                     <View style={profileStyles.linhaDivisoriaVertical} />
 
-                  
+                    {/* Amizades Reais Dinâmicas */}
                     <View style={profileStyles.statBox}>
-                        <Text style={profileStyles.statNumero}>8</Text>
+                        {/* 🟢 CORRIGIDO: Mostra o número dinâmico que vem do Supabase! */}
+                        <Text style={profileStyles.statNumero}>{totalAmizades}</Text>
                         <Text style={profileStyles.statLabel}>Amizades</Text>
                     </View>
 
