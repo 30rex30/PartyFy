@@ -1,135 +1,139 @@
-import { Dimensions, Platform, StyleSheet } from "react-native";
-
-const { width, height } = Dimensions.get("window");
+import { StyleSheet } from "react-native";
+import { cores } from "../../theme/cores";
 
 export const settingsStyles = StyleSheet.create({
-  backgroundGlobal: {
-    width: width,
-    height: height,
-    backgroundColor: "#070610",
-  },
   container: {
     flex: 1,
-    paddingTop: Platform.OS === "ios" ? 60 : 40,
+    backgroundColor: cores.fundo,
   },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
+  scroll: {
     paddingHorizontal: 24,
-    marginBottom: 24,
-    gap: 12,
-  },
-  botaoVoltar: {
-    width: 32,
-    height: 32,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  tituloHeader: {
-    fontSize: 24,
-    fontWeight: "900",
-    color: "#ffffff",
-    letterSpacing: -0.5,
-  },
-  scrollContainer: {
-    paddingHorizontal: 20,
-    paddingBottom: 60,
-    gap: 20,
   },
 
+  // Cabeçalho
+  botaoVoltar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
+  },
+  titulo: {
+    color: cores.texto,
+    fontSize: 30,
+    lineHeight: 36,
+    fontWeight: "700",
+    letterSpacing: -0.8,
+    marginTop: 20,
+    marginBottom: 24,
+  },
+
+  // Cartão do perfil
   cartaoPerfil: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "rgb(19, 17, 36)",
-    borderWidth: 1,
-    borderColor: "rgba(157, 78, 221, 0.25)",
-    borderRadius: 20,
+    gap: 14,
     padding: 16,
-    justifyContent: "space-between",
+    borderRadius: 20,
+    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
   },
-  perfilEsquerda: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 16,
-  },
-  avatarContainer: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    borderWidth: 2,
-    borderColor: "#9d4edd",
-    backgroundColor: "#0c0b16",
+  pressionado: {
+    opacity: 0.8,
   },
   avatar: {
-    width: "100%",
-    height: "100%",
-    borderRadius: 32,
+    width: 52,
+    height: 52,
+    borderRadius: 26,
   },
-  blocoNomes: {
-    gap: 4,
+  textosPerfil: {
+    flex: 1,
+    gap: 2,
   },
-  nomeUsuario: {
-    fontSize: 18,
-    fontWeight: "800",
-    color: "#ffffff",
+  nome: {
+    color: cores.texto,
+    fontSize: 17,
+    fontWeight: "600",
   },
-  subtextoPerfil: {
+  verPerfil: {
+    color: cores.textoSecundario,
     fontSize: 13,
-    color: "#a1a1aa", // Mais claro para dar contraste sobre a foto
-    fontWeight: "500",
   },
-  // 🟢 ATUALIZADO: Fundo agora é translúcido
-  blocoOpcoes: {
-    backgroundColor: "rgba(19, 17, 36, 0.75)", // Opacidade premium
-    borderWidth: 1,
-    borderColor: "rgba(157, 78, 221, 0.2)",
+
+  // Grupos de opções
+  seccao: {
+    color: cores.textoSecundario,
+    fontSize: 12,
+    fontWeight: "600",
+    letterSpacing: 0.8,
+    marginTop: 28,
+    marginBottom: 10,
+    marginLeft: 4,
+  },
+  grupo: {
     borderRadius: 20,
     overflow: "hidden",
+    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
   },
-  linhaOpcao: {
+  linha: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 20,
-    paddingVertical: 18,
+    gap: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
   },
-  opcaoEsquerda: {
-    flexDirection: "row",
+  linhaPressionada: {
+    backgroundColor: "rgba(255,255,255,0.04)",
+  },
+  iconeCaixa: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
     alignItems: "center",
-    gap: 16,
+    justifyContent: "center",
+    backgroundColor: cores.cartaoElevado,
   },
-  blocoTextoOpcao: {
+  textosLinha: {
+    flex: 1,
     gap: 2,
   },
   textoPrincipal: {
+    color: cores.texto,
     fontSize: 16,
-    fontWeight: "700",
-    color: "#ffffff",
-  },
-  textoSecundario: {
-    fontSize: 12,
-    color: "#8e8e93", // Mais claro para legibilidade sobre a foto
     fontWeight: "500",
   },
-  linhaDivisoria: {
-    height: 1,
-    backgroundColor: "rgba(157, 78, 221, 0.12)",
-    marginHorizontal: 20,
+  textoSecundario: {
+    color: cores.textoSecundario,
+    fontSize: 13,
   },
+  separador: {
+    height: 1,
+    marginLeft: 64, // alinha com o texto, depois do ícone
+    backgroundColor: cores.separador,
+  },
+
+  // Sair da conta
   botaoSair: {
-    width: "100%",
-    height: 56,
-    borderRadius: 20,
-    backgroundColor: "rgba(255, 69, 58, 0.08)",
-    borderWidth: 1,
-    borderColor: "rgba(255, 69, 58, 0.25)",
+    height: 54,
+    marginTop: 32,
+    borderRadius: 999,
     alignItems: "center",
     justifyContent: "center",
-    marginTop: 12,
+    borderWidth: 1,
+    borderColor: "rgba(255,69,58,0.35)",
+  },
+  botaoSairPressionado: {
+    backgroundColor: "rgba(255,69,58,0.08)",
   },
   textoSair: {
+    color: cores.vermelho,
     fontSize: 16,
-    fontWeight: "700",
-    color: "#ff453a",
+    fontWeight: "600",
   },
 });

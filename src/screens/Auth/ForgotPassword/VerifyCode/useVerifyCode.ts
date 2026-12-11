@@ -1,18 +1,25 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Alert } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { supabase } from '../../../../services/supabase'; 
+import { mensagemErro } from '../../../../services/mensagensErro';
+import { supabase } from '../../../../services/supabase';
+
+export const TAMANHO_CODIGO = 8;
 
 export function useVerifyCode() {
   const router = useRouter();
-  const { email } = useLocalSearchParams<{ email: string }>(); 
+  const { email } = useLocalSearchParams<{ email: string }>();
 
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
+  const [reenviando, setReenviando] = useState(false);
 
-  async function handleVerifyCode() {
-    if (!code.trim() || code.trim().length !== 8) {
-      Alert.alert('Erro', 'Por favor, insere o código completo de 8 dígitos.');
+  // Recebe o código diretamente quando é chamado ao completar os 8 dígitos
+  async function handleVerifyCode(codigo: string = code) {
+    if (loading) return;
+
+    if (codigo.trim().length !== TAMANHO_CODIGO) {
+      Alert.alert('Erro', `Por favor, insere o código completo de ${TAMANHO_CODIGO} dígitos.`);
       return;
     }
 
@@ -23,30 +30,53 @@ export function useVerifyCode() {
 
     setLoading(true);
     try {
-      // Valida o código OTP gerado pelo signInWithOtp
-      const { error } = await supabase.auth.verifyOtp({ // verifyOtp e para vereficar o 8 numeros 
-        email: email.trim(), // email da pessoa
-        token: code.trim(), // o codigo que gerou
-        type: 'email', // e o tipo de mensagem que foi 
+      // verifyOtp confirma o código de 8 dígitos enviado pelo signInWithOtp
+      const { error } = await supabase.auth.verifyOtp({
+        email: email.trim(), // e-mail da pessoa
+        token: codigo.trim(), // código que a pessoa recebeu
+        type: 'email', // tipo de código (enviado por e-mail)
       });
 
       if (error) throw error;
 
-      // depois de verificar o numero 
-
+      // Código certo: a pessoa já tem sessão e pode escolher a nova palavra-passe
       router.push('/(auth)/resetPassword');
-    } catch (error: any) {
-      Alert.alert('Erro', error.message || 'Código inválido ou expirado.');
+    } catch (error) {
+      setCode('');
+      Alert.alert('Erro', mensagemErro(error, 'Código inválido ou expirado.'));
     } finally {
       setLoading(false);
     }
-  };
+  }
+
+  // Envia um novo código para o mesmo e-mail
+  async function reenviarCodigo() {
+    if (!email || reenviando) return;
+
+    setReenviando(true);
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: email.trim(),
+        options: { shouldCreateUser: false },
+      });
+      if (error) throw error;
+
+      setCode('');
+      Alert.alert('Código reenviado', 'Enviámos um novo código para o teu e-mail.');
+    } catch (error) {
+      Alert.alert('Erro', mensagemErro(error, 'Não foi possível reenviar o código.'));
+    } finally {
+      setReenviando(false);
+    }
+  }
 
   return {
     email,
     code,
     setCode,
     loading,
+    reenviando,
     handleVerifyCode,
+    reenviarCodigo,
   };
 }

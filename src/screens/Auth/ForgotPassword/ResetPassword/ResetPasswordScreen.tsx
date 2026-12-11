@@ -1,16 +1,11 @@
-import React from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
-import { useResetPassword } from './useResetPassWord';
-import { styles } from './ResetPasswordStyle'; // Importação dos estilos separados
+import { View } from "react-native";
+import { BotaoPrincipal } from "../../../../components/BotaoPrincipal";
+import { CampoTexto } from "../../../../components/CampoTexto";
+import { LayoutRecuperacao } from "../LayoutRecuperacao/LayoutRecuperacao";
+import { resetPasswordStyles as estilos } from "./ResetPasswordStyle";
+import { useResetPassword } from "./useResetPassword";
 
+// Passo 3: a pessoa escolhe a nova palavra-passe
 export function ResetPasswordScreen() {
   const {
     password,
@@ -22,46 +17,43 @@ export function ResetPasswordScreen() {
   } = useResetPassword();
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}
+    <LayoutRecuperacao
+      passo={3}
+      icone="lock-closed-outline"
+      titulo="Nova palavra-passe"
+      descricao="Escolhe uma palavra-passe nova com pelo menos 6 caracteres."
     >
-      <View style={styles.content}>
-        <Text style={styles.title}>Nova Palavra-passe</Text>
-        <Text style={styles.subtitle}>
-          Introduz a tua nova palavra-passe (mínimo de 6 caracteres).
-        </Text>
-
-        <TextInput
-          style={styles.input}
-          placeholder="Nova palavra-passe"
-          placeholderTextColor="#9CA3AF"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
-
-        <TextInput
-          style={styles.input}
-          placeholder="Confirma a nova palavra-passe"
-          placeholderTextColor="#9CA3AF"
-          secureTextEntry
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-        />
-
-        <TouchableOpacity
-          style={[styles.button, loading && styles.buttonDisabled]}
+      <CampoTexto
+        icone="lock-closed-outline"
+        placeholder="Nova palavra-passe"
+        secreto
+        value={password}
+        onChangeText={setPassword}
+        autoCapitalize="none"
+        autoComplete="new-password"
+        textContentType="newPassword"
+        returnKeyType="next"
+        autoFocus
+      />
+      <CampoTexto
+        icone="checkmark-circle-outline"
+        placeholder="Confirmar palavra-passe"
+        secreto
+        value={confirmPassword}
+        onChangeText={setConfirmPassword}
+        autoCapitalize="none"
+        autoComplete="new-password"
+        textContentType="newPassword"
+        returnKeyType="done"
+        onSubmitEditing={handleUpdatePassword}
+      />
+      <View style={estilos.botao}>
+        <BotaoPrincipal
+          titulo="Guardar palavra-passe"
           onPress={handleUpdatePassword}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color="#FFFFFF" />
-          ) : (
-            <Text style={styles.buttonText}>Guardar Palavra-passe</Text>
-          )}
-        </TouchableOpacity>
+          carregando={loading}
+        />
       </View>
-    </KeyboardAvoidingView>
+    </LayoutRecuperacao>
   );
 }

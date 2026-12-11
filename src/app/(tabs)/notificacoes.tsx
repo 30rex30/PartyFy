@@ -1,6 +1,6 @@
 import React from "react";
 import { AlertsScreen } from '../../screens/Notificacoes/NotificacoesScreen'
 
-export default function TabPerfil() {
+export default function TabNotificacoes() {
     return <AlertsScreen />;
 }

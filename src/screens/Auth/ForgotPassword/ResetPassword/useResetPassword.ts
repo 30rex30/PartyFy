@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
-import { supabase } from '../../../../services/supabase'; // Ajusta o caminho se necessário
+import { mensagemErro } from '../../../../services/mensagensErro';
+import { supabase } from '../../../../services/supabase';
 
 export function useResetPassword() {
   const router = useRouter();
@@ -10,7 +11,7 @@ export function useResetPassword() {
   const [loading, setLoading] = useState(false);
 
   const handleUpdatePassword = async () => {
-    // Validação rigorosa do tamanho mínimo (6 caracteres)
+    // Tamanho mínimo exigido pelo Supabase (6 caracteres)
     if (!password || password.trim().length < 6) {
       Alert.alert('Erro', 'A palavra-passe deve ter pelo menos 6 caracteres.');
       return;
@@ -23,7 +24,7 @@ export function useResetPassword() {
 
     setLoading(true);
     try {
-      // Atualiza a password do utilizador autenticado pelo fluxo de OTP
+      // Atualiza a palavra-passe (a pessoa já tem sessão graças ao código)
       const { error } = await supabase.auth.updateUser({
         password: password.trim(),
       });
@@ -32,10 +33,10 @@ export function useResetPassword() {
 
       Alert.alert('Sucesso!', 'Palavra-passe alterada com sucesso.');
       
-      // Redireciona de volta para o ecrã de login
+      // Volta ao ecrã de início de sessão
       router.replace('/(auth)/login');
-    } catch (error: any) {
-      Alert.alert('Erro', error.message || 'Não foi possível alterar a palavra-passe.');
+    } catch (error) {
+      Alert.alert('Erro', mensagemErro(error, 'Não foi possível alterar a palavra-passe.'));
     } finally {
       setLoading(false);
     }

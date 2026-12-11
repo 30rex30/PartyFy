@@ -1,154 +1,119 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import {
-  ActivityIndicator,
-  ImageBackground,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
   ScrollView,
   Text,
-  TextInput,
-  TouchableOpacity,
+  useWindowDimensions,
   View,
 } from "react-native";
-import { loginStyles } from "./loginStyles";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { BotaoPrincipal } from "../../../components/BotaoPrincipal";
+import { CampoTexto } from "../../../components/CampoTexto";
+import { cores } from "../../../theme/cores";
+import { loginStyles as estilos } from "./loginStyles";
 import { useLogin } from "./useLogin";
 
-const fotoFundo = require("../../../../assets/img/bg.png");
+const logo = require("@/assets/img/logo.png");
+const fotoConcerto = require("@/assets/img/FotoSlide.jpg");
 
 export function LoginScreen() {
-  const {
-    email,
-    setEmail,
-    password,
-    setPassword,
-    verPassword,
-    setVerPassword,
-    carregando,
-    fazerLogin,
-  } = useLogin();
+  const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const alturaFoto = Math.round(Math.min(300, height * 0.36));
+  const { email, setEmail, password, setPassword, carregando, fazerLogin } = useLogin();
 
   return (
-    <ImageBackground
-      source={fotoFundo}
-      style={loginStyles.background}
-      resizeMode="cover"
+    <KeyboardAvoidingView
+      style={estilos.container}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
+        contentContainerStyle={[estilos.scroll, { paddingBottom: insets.bottom + 8 }]}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={loginStyles.scrollContainer}
       >
-        <View style={loginStyles.container}>
-          <Text style={loginStyles.logoTexto}>
-            Party<Text style={loginStyles.logoRoxo}>Fy</Text>
+        {/* Foto no topo com o logótipo */}
+        <View style={[estilos.foto, { height: alturaFoto }]}>
+          <Image
+            source={fotoConcerto}
+            style={[estilos.imagemFoto, { height: alturaFoto }]}
+            contentFit="cover"
+          />
+          <LinearGradient
+            colors={["rgba(18,18,20,0.6)", "rgba(18,18,20,0)", cores.fundo]}
+            locations={[0, 0.35, 1]}
+            style={estilos.gradiente}
+          />
+          <Image
+            source={logo}
+            style={[estilos.logo, { top: insets.top + 10 }]}
+            contentFit="contain"
+            accessibilityLabel="Logótipo do PartyFy"
+          />
+        </View>
+
+        <View style={estilos.conteudo}>
+          <Text style={estilos.titulo} accessibilityRole="header">
+            Bem-vindo de volta
           </Text>
+          <Text style={estilos.subtitulo}>Inicia sessão para veres os teus eventos.</Text>
 
-          <Text style={loginStyles.tituloSeccao}>Entra na tua conta</Text>
-
-          {/* Input Email */}
-          <View style={loginStyles.inputContainer}>
-            <Ionicons
-              name="mail-outline"
-              size={20}
-              color="#8e8e93"
-              style={loginStyles.iconeInput}
-            />
-            <TextInput
-              style={loginStyles.input}
-              placeholder="Email"
-              placeholderTextColor="#555559"
+          {/* Campos */}
+          <View style={estilos.formulario}>
+            <CampoTexto
+              rotulo="E-mail"
+              icone="mail-outline"
+              placeholder="nome@exemplo.com"
               value={email}
               onChangeText={setEmail}
-              autoCapitalize="none"
               keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              returnKeyType="next"
             />
-          </View>
-
-          {/* Input Palavra-passe */}
-          <View style={loginStyles.inputContainer}>
-            <Ionicons
-              name="lock-closed-outline"
-              size={20}
-              color="#8e8e93"
-              style={loginStyles.iconeInput}
-            />
-            <TextInput
-              style={loginStyles.input}
-              placeholder="Palavra-passe"
-              placeholderTextColor="#555559"
+            <CampoTexto
+              rotulo="Palavra-passe"
+              icone="lock-closed-outline"
+              placeholder="A tua palavra-passe"
+              secreto
               value={password}
               onChangeText={setPassword}
-              secureTextEntry={!verPassword}
               autoCapitalize="none"
+              autoComplete="current-password"
+              textContentType="password"
+              returnKeyType="go"
+              onSubmitEditing={fazerLogin}
             />
-            <TouchableOpacity
-              onPress={() => setVerPassword(!verPassword)}
-              style={loginStyles.iconeOlho}
-            >
-              <Ionicons
-                name={verPassword ? "eye-off-outline" : "eye-outline"}
-                size={20}
-                color="#555559"
-              />
-            </TouchableOpacity>
-          </View>
-
-          {/* Botão Principal Iniciar Sessão com Loading */}
-          <TouchableOpacity
-            style={[loginStyles.botaoEntrar, carregando && { opacity: 0.6 }]}
-            activeOpacity={0.8}
-            onPress={fazerLogin}
-            disabled={carregando}
-          >
-            {carregando ? (
-              <ActivityIndicator color="#ffffff" size="small" />
-            ) : (
-              <Text style={loginStyles.textoBotaoEntrar}>Iniciar sessão</Text>
-            )}
-          </TouchableOpacity>
-
-          {/* Linha Divisória */}
-          <View style={loginStyles.linhaDivisoriaContainer}>
-            <View style={loginStyles.linhaFina} />
-            <Text style={loginStyles.textoOu}>ou</Text>
-            <View style={loginStyles.linhaFina} />
-          </View>
-
-          {/* Botão Google */}
-          <TouchableOpacity style={loginStyles.botaoSocial} activeOpacity={0.8}>
-            {/*
-            <Image
-              source={require("../../../../assets/google.png")}
-              style={{ width: 18, height: 18 }}
-              resizeMode="contain"
-            />*/}
-            <Text style={loginStyles.textoSocial}>Continuar com Google</Text>
-          </TouchableOpacity>
-
-          {/* Botão Apple */}
-          <TouchableOpacity style={loginStyles.botaoSocial} activeOpacity={0.8}>
-            <Ionicons name="logo-apple" size={18} color="#ffffff" />
-            <Text style={loginStyles.textoSocial}>Continuar com Apple</Text>
-          </TouchableOpacity>
-
-          <View style={loginStyles.containerAlternativo}>
-            <Text style={loginStyles.textoNormal}>Não Tens conta?</Text>
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={() => router.push("/signup")}
-            >
-              <Text style={loginStyles.textoLink}> Registar</Text>
-            </TouchableOpacity>
-          </View>
-
-          <View style={loginStyles.containerAlternativo}>
-            <TouchableOpacity
-              activeOpacity={0.7}
+            <Pressable
               onPress={() => router.push("/(auth)/sendEmail")}
+              style={estilos.linkEsqueceste}
+              accessibilityRole="link"
+              hitSlop={6}
             >
-              <Text style={loginStyles.textForgot}>Recuperar Palavra-Passe</Text>
-            </TouchableOpacity>
+              <Text style={estilos.textoEsqueceste}>Esqueceste-te da palavra-passe?</Text>
+            </Pressable>
+          </View>
+
+          <View style={estilos.botaoEntrar}>
+            <BotaoPrincipal titulo="Iniciar sessão" onPress={fazerLogin} carregando={carregando} />
+          </View>
+
+          {/* Rodapé */}
+          <View style={estilos.espaco} />
+          <View style={estilos.rodape}>
+            <Text style={estilos.textoRodape}>Não tens conta? </Text>
+            <Pressable onPress={() => router.push("/signup")} accessibilityRole="link" hitSlop={8}>
+              <Text style={estilos.linkRodape}>Criar conta</Text>
+            </Pressable>
           </View>
         </View>
       </ScrollView>
-    </ImageBackground>
+    </KeyboardAvoidingView>
   );
 }

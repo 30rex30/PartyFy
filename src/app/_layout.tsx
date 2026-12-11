@@ -14,6 +14,8 @@ export default function RootLayout() {
           gestureEnabled: false,
         }}
       >
+        <Stack.Screen name="onboarding" />
+
         <Stack.Screen name="(auth)" />
 
         <Stack.Screen name="(tabs)" />

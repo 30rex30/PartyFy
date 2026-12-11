@@ -1,21 +1,27 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createClient } from "@supabase/supabase-js";
+import { Platform } from "react-native";
 
-// Chaves na .env
-const supabaseUrl = "https://wrjmydqamjgjqmxtpjhx.supabase.co";
-const supabaseAnonKey = "sb_publishable_ekU2sV1mGm-672UMN6QGvA_5IGPjmMn";
+// As chaves estão no ficheiro .env (ver .env.example).
+// Têm de ser lidas assim, com "process.env.NOME", para o Expo as conseguir incluir na app.
+const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.log(
-    "⚠️ ALERTA BACKEND: As variáveis EXPO_PUBLIC_SUPABASE_URL ou EXPO_PUBLIC_SUPABASE_ANON_KEY não foram encontradas no teu ficheiro .env!",
+  throw new Error(
+    "Faltam as variáveis EXPO_PUBLIC_SUPABASE_URL ou EXPO_PUBLIC_SUPABASE_ANON_KEY no ficheiro .env. Depois de as adicionares, reinicia o \"npx expo start\".",
   );
 }
 
+// No Expo Web as páginas são primeiro geradas no servidor (Node), onde não existe
+// "window" nem armazenamento. Aí não guardamos a sessão, senão o servidor vai abaixo.
+const geradoNoServidor = Platform.OS === "web" && typeof window === "undefined";
+
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
-    storage: AsyncStorage,
-    persistSession: true, // Da login automatico no ultimo login no telemovel
-    autoRefreshToken: true,
+    storage: geradoNoServidor ? undefined : AsyncStorage,
+    persistSession: !geradoNoServidor, // Mantém a sessão iniciada no telemóvel entre aberturas da app
+    autoRefreshToken: !geradoNoServidor,
     detectSessionInUrl: false,
   },
 });

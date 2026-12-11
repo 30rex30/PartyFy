@@ -1,55 +1,46 @@
-import React from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
-import { useVerifyCode } from './useVerifyCode';
-import { styles } from './VerifyCondeStyle'; // Importação dos estilos separados
+import { Text, View } from "react-native";
+import { BotaoPrincipal } from "../../../../components/BotaoPrincipal";
+import { CampoCodigo } from "../../../../components/CampoCodigo";
+import { LayoutRecuperacao } from "../LayoutRecuperacao/LayoutRecuperacao";
+import { verifyCodeStyles as estilos } from "./VerifyCodeStyle";
+import { TAMANHO_CODIGO, useVerifyCode } from "./useVerifyCode";
 
+// Passo 2: a pessoa escreve o código que recebeu por e-mail
 export function VerifyCodeScreen() {
-  const { email, code, setCode, loading, handleVerifyCode } = useVerifyCode();
+  const { email, code, setCode, loading, reenviando, handleVerifyCode, reenviarCodigo } =
+    useVerifyCode();
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}
+    <LayoutRecuperacao
+      passo={2}
+      icone="keypad-outline"
+      titulo="Verifica o teu e-mail"
+      descricao={
+        <>
+          Insere o código de {TAMANHO_CODIGO} dígitos que enviámos para{" "}
+          <Text style={estilos.emailDestaque}>{email || "o teu e-mail"}</Text>.
+        </>
+      }
+      rodape={{
+        texto: "Não recebeste o código?",
+        link: reenviando ? "A reenviar…" : "Reenviar",
+        onPress: reenviarCodigo,
+        desativado: reenviando,
+      }}
     >
-      <View style={styles.content}>
-        <Text style={styles.title}>Verificar Código</Text>
-        <Text style={styles.subtitle}>
-          Inseri o código de 8 dígitos enviado para{' '}
-          <Text style={styles.emailText}>{email || 'o teu e-mail'}</Text>.
-        </Text>
-
-        {/* Input configurado para aceitar exatamente 8 dígitos */}
-        <TextInput
-          style={styles.codeInput}
-          placeholder="12345678"
-          placeholderTextColor="#9CA3AF"
-          keyboardType="number-pad"
-          maxLength={8}
-          value={code}
-          onChangeText={setCode}
-          autoFocus
+      <CampoCodigo
+        valor={code}
+        onChange={setCode}
+        comprimento={TAMANHO_CODIGO}
+        onCompleto={handleVerifyCode}
+      />
+      <View style={estilos.botao}>
+        <BotaoPrincipal
+          titulo="Verificar código"
+          onPress={() => handleVerifyCode()}
+          carregando={loading}
         />
-
-        <TouchableOpacity
-          style={[styles.button, loading && styles.buttonDisabled]}
-          onPress={handleVerifyCode}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color="#FFFFFF" />
-          ) : (
-            <Text style={styles.buttonText}>Verificar Código</Text>
-          )}
-        </TouchableOpacity>
       </View>
-    </KeyboardAvoidingView>
+    </LayoutRecuperacao>
   );
 }

@@ -1,79 +1,90 @@
-import React from 'react';
-import { View, Text, Image, ImageBackground, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { profileStyles } from './profileStyles';
-import { useProfile } from './useProfile';
+import { Ionicons } from "@expo/vector-icons";
+import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
+import { router } from "expo-router";
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  Text,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { cores } from "../../theme/cores";
+import { profileStyles as estilos } from "./profileStyles";
+import { useProfile } from "./useProfile";
 
-const imgBanner = require("@/assets/img/BannerPartyFY.png");
-const imgPrefil = require("@/assets/img/Perfil.png");
+const fotoConcerto = require("@/assets/img/FotoSlide.jpg");
+const imgPerfil = require("@/assets/img/Perfil.png");
 
 export function ProfileScreen() {
-    // 🟢 Extraímos o totalAmizades atualizado em tempo real do teu hook
-    const { username, totalAmizades, loading } = useProfile();
+  const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const alturaFoto = Math.round(Math.min(240, height * 0.28));
+  // Total de amizades atualizado em tempo real pelo hook
+  const { username, totalAmizades, loading } = useProfile();
 
-    return (
-        <ScrollView style={profileStyles.container} showsVerticalScrollIndicator={false}>
-            
-            {/* Banner de Cabeçalho */}
-            <ImageBackground 
-                source={imgBanner} 
-                style={profileStyles.banner} 
-                resizeMode="cover"
-            >
-                <View style={profileStyles.bannerOverlay}>
-                    <TouchableOpacity style={profileStyles.botaoHeader} onPress={() => router.back()}>
-                        <Ionicons name="chevron-back" size={24} color="#fff" />
-                    </TouchableOpacity>
-                    
-                    <TouchableOpacity style={profileStyles.botaoHeader} onPress={() => router.push('/settings')}>
-                        <Ionicons name="menu" size={22} color="#fff" />
-                    </TouchableOpacity>
-                </View>
-            </ImageBackground>
+  return (
+    <ScrollView
+      style={estilos.container}
+      contentContainerStyle={estilos.scroll}
+      showsVerticalScrollIndicator={false}
+    >
+      {/* Foto no topo */}
+      <View style={[estilos.foto, { height: alturaFoto }]}>
+        <Image
+          source={fotoConcerto}
+          style={[estilos.imagemFoto, { height: alturaFoto }]}
+          contentFit="cover"
+        />
+        <LinearGradient
+          colors={["rgba(18,18,20,0.5)", "rgba(18,18,20,0)", cores.fundo]}
+          locations={[0, 0.4, 1]}
+          style={estilos.gradiente}
+        />
+        <Pressable
+          onPress={() => router.push("/settings")}
+          style={[estilos.botaoDefinicoes, { top: insets.top + 8 }]}
+          accessibilityRole="button"
+          accessibilityLabel="Definições"
+          hitSlop={8}
+        >
+          <Ionicons name="settings-outline" size={20} color={cores.texto} />
+        </Pressable>
+      </View>
 
-            {/* Conteúdo Principal do Perfil */}
-            <View style={profileStyles.conteudoContainer}>
-                
-                {/* Avatar */}
-                <View style={profileStyles.avatarContainer}>
-                    <Image 
-                        source={imgPrefil}
-                        style={profileStyles.avatar} 
-                    />
-                </View>
+      {/* Avatar, nome e estatísticas */}
+      <View style={estilos.conteudo}>
+        <Image source={imgPerfil} style={estilos.avatar} contentFit="cover" />
 
-                {/* Loading ou Textos de Identificação */}
-                {loading ? (
-                    <ActivityIndicator color="#9d4edd" size="small" style={{ marginBottom: 20 }} />
-                ) : (
-                    <>
-                        <Text style={profileStyles.username}>{username || 'Bart Peterman'}</Text>
-                        <Text style={profileStyles.arroba}>@{username ? username.toLowerCase() : 'bartpeterman'}</Text>
-                    </>
-                )}
+        {loading ? (
+          <ActivityIndicator color={cores.textoSecundario} style={estilos.carregando} />
+        ) : (
+          <>
+            <Text style={estilos.nome} accessibilityRole="header">
+              {username}
+            </Text>
+            <Text style={estilos.arroba}>@{username.toLowerCase()}</Text>
+          </>
+        )}
 
-                {/* Bloco Estatístico */}
-                <View style={profileStyles.statsContainer}>
-                    
-                    {/* Eventos (Ainda estático) */}
-                    <View style={profileStyles.statBox}>
-                        <Text style={profileStyles.statNumero}>12</Text>
-                        <Text style={profileStyles.statLabel}>Eventos criados</Text>
-                    </View>
+        <View style={estilos.estatisticas}>
+          {/* Eventos (ainda estático) */}
+          <View style={estilos.estatistica}>
+            <Text style={estilos.numero}>12</Text>
+            <Text style={estilos.legenda}>Eventos criados</Text>
+          </View>
 
-                    <View style={profileStyles.linhaDivisoriaVertical} />
+          <View style={estilos.divisor} />
 
-                    {/* Amizades Reais Dinâmicas */}
-                    <View style={profileStyles.statBox}>
-                        {/* 🟢 CORRIGIDO: Mostra o número dinâmico que vem do Supabase! */}
-                        <Text style={profileStyles.statNumero}>{totalAmizades}</Text>
-                        <Text style={profileStyles.statLabel}>Amizades</Text>
-                    </View>
-
-                </View>
-
-            </View>
-        </ScrollView>
-    );
+          {/* Amizades reais, vindas do Supabase */}
+          <View style={estilos.estatistica}>
+            <Text style={estilos.numero}>{totalAmizades}</Text>
+            <Text style={estilos.legenda}>Amizades</Text>
+          </View>
+        </View>
+      </View>
+    </ScrollView>
+  );
 }

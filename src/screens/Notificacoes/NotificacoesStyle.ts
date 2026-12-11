@@ -1,75 +1,81 @@
 import { StyleSheet } from "react-native";
+import { cores } from "../../theme/cores";
 
-export const stylesNotificacoes = StyleSheet.create({
+export const notificacoesStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#070610",
-    paddingTop: 60,
-    paddingHorizontal: 24,
+    backgroundColor: cores.fundo,
   },
-  titulo: {
-    fontSize: 26,
-    fontWeight: "900",
-    color: "#ffffff",
+  lista: {
+    flexGrow: 1,
+    paddingHorizontal: 24,
+    paddingBottom: 120, // espaço para a barra de tabs flutuante
+  },
+
+  // Título
+  cabecalho: {
     marginBottom: 24,
   },
-  containerVazio: {
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 80,
-    gap: 16,
+  titulo: {
+    color: cores.texto,
+    fontSize: 30,
+    lineHeight: 36,
+    fontWeight: "700",
+    letterSpacing: -0.8,
   },
-  textoVazio: {
-    color: "#55555e",
-    fontSize: 14,
-    fontWeight: "500",
-    textAlign: "center",
-    paddingHorizontal: 30,
-    lineHeight: 20,
+  subtitulo: {
+    color: cores.textoSecundario,
+    fontSize: 15,
+    lineHeight: 21,
+    marginTop: 6,
   },
-  cartaoAlerta: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    backgroundColor: "#131124",
-    padding: 14,
-    borderRadius: 18,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: "rgba(157, 78, 221, 0.08)",
-  },
-  esquerdaAlerta: {
+
+  // Cada pedido de amizade
+  cartao: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
+    padding: 14,
+    borderRadius: 16,
+    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
+  },
+  avatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+  },
+  textos: {
     flex: 1,
   },
-  avatarContainer: {
-    width: 40,
-    height: 40,
+  nome: {
+    color: cores.texto,
+    fontSize: 15,
+    fontWeight: "600",
+  },
+  descricao: {
+    color: cores.textoSecundario,
+    fontSize: 13,
+    marginTop: 2,
+  },
+  acoes: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  separador: {
+    height: 10,
+  },
+
+  // Lista vazia ou a carregar
+  cartaoVazio: {
     borderRadius: 20,
-    backgroundColor: "#0c0b12",
-    overflow: "hidden",
+    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
   },
-  avatar: { width: "100%", height: "100%" },
-  infoTexto: { gap: 2, flex: 1, paddingRight: 8 },
-  username: { fontSize: 15, fontWeight: "700", color: "#ffffff" },
-  subtexto: { fontSize: 12, color: "#8e8e93" },
-  direitaBotoes: { flexDirection: "row", alignItems: "center", gap: 8 },
-  botaoAceitar: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#7b2cbf",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  botaoRecusar: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#1f1c3a",
-    alignItems: "center",
-    justifyContent: "center",
+  carregando: {
+    marginTop: 40,
   },
 });

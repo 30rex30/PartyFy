@@ -1,111 +1,104 @@
-import { Dimensions, StyleSheet } from "react-native";
-
-const { width } = Dimensions.get("window");
+import { StyleSheet } from "react-native";
+import { cores } from "../../theme/cores";
 
 export const profileStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#070610", 
+    backgroundColor: cores.fundo,
+  },
+  scroll: {
+    flexGrow: 1,
+    paddingBottom: 120, // espaço para a barra de tabs flutuante
   },
 
-  banner: {
-    width: width,
-    height: 220, 
+  // Foto no topo, a desvanecer para o fundo (como no login)
+  foto: {
+    width: "100%",
+    overflow: "hidden",
   },
-
-  bannerOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(7, 6, 16, 0.4)",
-    paddingTop: 54,
-    paddingHorizontal: 20,
-    flexDirection: "row",
-    justifyContent: "space-between",
+  imagemFoto: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
   },
-  botaoHeader: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "rgba(20, 18, 38, 0.7)", 
-    borderWidth: 1,
-    borderColor: "rgba(255, 255, 255, 0.08)",
+  gradiente: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  botaoDefinicoes: {
+    position: "absolute",
+    right: 24,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     alignItems: "center",
     justifyContent: "center",
+    backgroundColor: "rgba(18,18,20,0.6)",
+    borderWidth: 1,
+    borderColor: cores.bordaForte,
   },
 
-  conteudoContainer: {
+  // Avatar, nome e estatísticas
+  conteudo: {
+    alignItems: "center",
     paddingHorizontal: 24,
-    marginTop: -60, 
-    alignItems: "center", 
-  },
-  
-  avatarContainer: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    borderWidth: 4,
-    borderColor: "#564bb9", 
-    overflow: "hidden",
-    backgroundColor: "#131124",
-    marginBottom: 16,
-    shadowColor: "#9d4edd",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 8,
+    marginTop: -52, // o avatar sobe para cima da parte escura da foto
   },
   avatar: {
-    width: "100%",
-    height: "100%",
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    borderWidth: 4,
+    borderColor: cores.fundo,
   },
-  username: {
-    fontSize: 28,
-    fontWeight: "900",
-    color: "#ffffff",
-    letterSpacing: -0.5,
-    marginBottom: 4,
+  carregando: {
+    marginTop: 20,
+  },
+  nome: {
+    color: cores.texto,
+    fontSize: 26,
+    lineHeight: 32,
+    fontWeight: "700",
+    letterSpacing: -0.6,
+    marginTop: 14,
   },
   arroba: {
-    fontSize: 14,
-    color: "#9d4edd", 
-    fontWeight: "600",
-    marginBottom: 32, 
+    color: cores.textoSecundario,
+    fontSize: 15,
+    marginTop: 2,
   },
-
-  statsContainer: {
+  estatisticas: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#131124", 
-    borderWidth: 1,
-    borderColor: "#1f1c3a",
-    width: "100%",
+    alignSelf: "stretch",
+    marginTop: 28,
     paddingVertical: 20,
     borderRadius: 20,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-    elevation: 3,
+    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
   },
-  statBox: {
+  estatistica: {
     flex: 1,
     alignItems: "center",
   },
-  statNumero: {
+  numero: {
+    color: cores.texto,
     fontSize: 22,
-    fontWeight: "800",
-    color: "#ffffff",
-    marginBottom: 4,
+    fontWeight: "700",
   },
-  statLabel: {
+  legenda: {
+    color: cores.textoSecundario,
     fontSize: 13,
-    color: "#8e8e93", 
-    fontWeight: "500",
+    marginTop: 4,
   },
-
-  linhaDivisoriaVertical: {
+  divisor: {
     width: 1,
-    height: 40,
-    backgroundColor: "rgba(142, 142, 147, 0.2)",
+    height: 36,
+    backgroundColor: cores.borda,
   },
 });
